@@ -8,10 +8,20 @@ Deck as code para el oral de **Español Intermedio LES 51201**.
 - **Extractos**: 3 clips incrustados (18 s / 40 s / 40 s), carteles = plan B
 - **Interacción**: planche 12 « Preguntas para ustedes »
 
+> **AGENTS.md** es la referencia única: reglas del curso, contrato del deck,
+> fuentes, clips y plan B. Leerlo antes de modificar planches o figuras.
+
 ## Build
 
 ```bash
 uv sync
+make check       # puerta de guiones (dashes)
+make build       # figuras + deck + preview
+```
+
+O directamente:
+
+```bash
 uv run python scripts/render.py check
 uv run python scripts/render.py all
 ```

@@ -1,9 +1,12 @@
 SHELL := /bin/zsh
 
-.PHONY: help check build preview push
+.PHONY: help docs check build preview push
 
 help:  ## Show this help
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-10s %s\n", $$1, $$2}'
+
+docs:  ## Open the single reference (rules + sources)
+	${EDITOR:-less} AGENTS.md
 
 check:  ## Dashes gate (must pass before build)
 	sh scripts/check-dashes.sh
